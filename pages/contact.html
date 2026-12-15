@@ -30,7 +30,7 @@
         <li>LinkedIn: <a href="https://www.linkedin.com/in/antony-mwendwa-07679336b/">Antony Mwendwa</a></li>
     </ul>
     <hr>
-    <form class="message-form" id="message-form" action="mailto:antechittech@gmail.com" method="post" enctype="text/plain">
+    <form class="message-form" id="message-form" action="mailto:antechittech@gmail.com" method="post" enctype="text/plain" novalidate>
         <label for="name">Enter your Name:</label>
         <input type="text" id="name" name="name" autocomplete="name">
 
@@ -68,9 +68,32 @@
     document.getElementById("message-form").addEventListener("submit", function (event) {
         event.preventDefault();
         var name = document.getElementById("name").value;
-        var email = document.getElementById("email").value;
+        var emailField = document.getElementById("email");
+        var email = emailField.value;
         var subject = document.getElementById("subject").value;
-        var message = document.getElementById("message").value;
+        var messageField = document.getElementById("message");
+        var message = messageField.value;
+        var missingFields = [];
+
+        if (!email.trim()) {
+            missingFields.push({ label: "E-mail address", field: emailField });
+        }
+        if (!message.trim()) {
+            missingFields.push({ label: "Message", field: messageField });
+        }
+        if (missingFields.length) {
+            window.alert("Please fill in the required field(s): " + missingFields.map(function (item) {
+                return item.label;
+            }).join(", ") + ".");
+            missingFields[0].field.focus();
+            return;
+        }
+        if (!emailField.checkValidity()) {
+            window.alert("Please enter a valid e-mail address.");
+            emailField.focus();
+            return;
+        }
+
         var body = "From: " + name + " (" + email + ")\n\n" + message;
         var link = "mailto:antechittech@gmail.com?subject=" + encodeURIComponent(subject) +
             "&body=" + encodeURIComponent(body);
